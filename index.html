@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151f">
+<title>PokéHábitat</title>
+<style>
+:root {
+  --bg:#10151f;
+  --panel:#1b2432;
+  --panel2:#222e3e;
+  --text:#f2f5fa;
+  --muted:#9baabd;
+  --accent:#75d6a0;
+  --border:#344153;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:25px 18px 22px;
+  background:linear-gradient(135deg,#172e35,#182235);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{max-width:1100px;margin:auto}
+.logo{font-size:30px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--accent)}
+.subtitle{color:var(--muted);margin-top:7px;font-size:14px}
+main{max-width:1100px;margin:auto;padding:20px 16px}
+h2{font-size:19px;margin:0 0 15px}
+.filters{
+  background:var(--panel);padding:17px;
+  border:1px solid var(--border);border-radius:14px;
+}
+.search{
+  width:100%;padding:14px;border-radius:9px;
+  border:1px solid var(--border);
+  background:var(--bg);color:white;font-size:16px;
+  margin-bottom:17px;
+}
+.filter-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.filter label,.field-label{
+  display:block;color:var(--muted);
+  font-size:12px;margin-bottom:6px;
+}
+select{
+  width:100%;padding:12px;border-radius:8px;
+  background:var(--bg);color:white;
+  border:1px solid var(--border);font-size:14px;
+}
+.habitats{
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;
+}
+.habitat{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:20px;padding:8px 11px;font-size:12px;
+  cursor:pointer;color:var(--text);
+}
+.habitat.active{
+  background:#244c3c;border-color:var(--accent);
+  color:#b8f5d0;
+}
+.actions{display:flex;justify-content:space-between;
+align-items:center;margin-top:17px;gap:10px}
+button{
+  border:0;border-radius:8px;padding:10px 15px;
+  background:var(--accent);color:#10251b;
+  font-weight:bold;cursor:pointer;
+}
+.count{font-size:13px;color:var(--muted)}
+.results-title{margin:25px 0 13px}
+.cards{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:13px;
+}
+.card{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:13px;padding:14px;min-width:0;
+}
+.card-top{display:flex;gap:12px;align-items:center}
+.poke-img{
+  width:85px;height:85px;object-fit:contain;
+  background:var(--panel2);border-radius:10px;
+}
+.number{color:var(--muted);font-size:12px}
+.poke-name{font-size:17px;font-weight:bold;margin:4px 0}
+.form{font-size:12px;color:var(--muted)}
+.types{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0}
+.type{
+  font-size:11px;padding:5px 9px;border-radius:15px;
+  background:#35465a;
+}
+.detail{font-size:12px;line-height:1.55;margin-top:10px}
+.detail strong{color:var(--accent)}
+.habitat-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.habitat-tag{
+  font-size:11px;background:#244c3c;
+  color:#b8f5d0;padding:5px 8px;border-radius:12px;
+}
+.empty{
+  text-align:center;padding:35px 15px;
+  background:var(--panel);border-radius:13px;
+  color:var(--muted);line-height:1.6;
+  grid-column:1/-1;
+}
+footer{
+  text-align:center;color:var(--muted);
+  font-size:12px;padding:30px 15px;
+}
+@media(max-width:700px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+  .cards{grid-template-columns:1fr}
+  .filter-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">POKÉ<span>HÁBITAT</span></div>
+    <div class="subtitle">Torneo Pokémon Champions · Pool Offmeta</div>
+  </div>
+</header>
+
+<main>
+  <section class="filters">
+    <h2>Explorador de Pokémon</h2>
+
+    <input id="search" class="search"
+      placeholder="Buscar Pokémon o forma...">
+
+    <div class="field-label">Filtrar por hábitat</div>
+    <div class="habitats" id="habitats"></div>
+
+    <div class="filter-grid" style="margin-top:18px">
+      <div class="filter">
+        <label for="type">Tipo</label>
+        <select id="type"><option value="">Todos los tipos</option></select>
+      </div>
+      <div class="filter">
+        <label for="ability">Habilidad</label>
+        <select id="ability"><option value="">Todas las habilidades</option></select>
+      </div>
+      <div class="filter">
+        <label for="move">Movimiento</label>
+        <select id="move"><option value="">Todos los movimientos</option></select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <span class="count" id="count">0 Pokémon</span>
+      <button onclick="resetFilters()">Limpiar filtros</button>
+    </div>
+  </section>
+
+  <div class="results-title">
+    <h2>Pool disponible</h2>
+  </div>
+
+  <section class="cards" id="cards"></section>
+</main>
+
+<footer>
+  POKÉHÁBITAT · Proyecto de torneo Offmeta
+  <br>Pokémon Champions
+</footer>
+
+<script>
+// BASE DE DATOS
+// Aquí incorporaremos exclusivamente la pool legal acordada.
+// No añadir Pokémon sin verificar su disponibilidad.
+
+const pokemon = [];
+
+/*
+Formato de cada Pokémon:
+
+{
+ number: 1,
+ name: "Nombre",
+ form: "",
+ image: "URL de imagen",
+ types: ["Planta", "Veneno"],
+ abilities: ["Habilidad"],
+ moves: ["Movimiento 1", "Movimiento 2"],
+ habitats: [1, 5],
+ ecology: "Justificación ecológica."
+}
+
+Hábitats:
+1 = Bosques y selvas
+2 = Océanos y costas
+3 = Desiertos y grandes llanuras
+4 = Montañas y zonas extremas
+5 = Humedales y aguas interiores
+*/
+
+const habitatNames = [
+ "Bosques y selvas",
+ "Océanos y costas",
+ "Desiertos y grandes llanuras",
+ "Montañas y zonas extremas",
+ "Humedales y aguas interiores"
+];
+
+const selectedHabitats = new Set();
+
+const $ = id => document.getElementById(id);
+
+function createHabitatFilters(){
+  $("habitats").innerHTML = habitatNames.map((name,i)=>
+    `<button class="habitat" data-id="${i+1}"
+    onclick="toggleHabitat(${i+1})">${name}</button>`
+  ).join("");
+}
+
+function toggleHabitat(id){
+  if(selectedHabitats.has(id)){
+    selectedHabitats.delete(id);
+  }else{
+    selectedHabitats.add(id);
+  }
+  document.querySelectorAll(".habitat").forEach(button=>{
+    button.classList.toggle(
+      "active",
+      selectedHabitats.has(Number(button.dataset.id))
+    );
+  });
+  render();
+}
+
+function fillSelect(id,values){
+  const select=$(id);
+  const old=select.value;
+  const label={
+    type:"Todos los tipos",
+    ability:"Todas las habilidades",
+    move:"Todos los movimientos"
+  }[id];
+  const sorted=[...new Set(values)].sort();
+  select.innerHTML=`<option value="">${label}</option>`+
+    sorted.map(v=>`<option value="${escapeHTML(v)}">${escapeHTML(v)}</option>`).join("");
+  if(sorted.includes(old))select.value=old;
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+function updateOptions(){
+  fillSelect("type",pokemon.flatMap(p=>p.types||[]));
+  fillSelect("ability",pokemon.flatMap(p=>p.abilities||[]));
+  fillSelect("move",pokemon.flatMap(p=>p.moves||[]));
+}
+
+function render(){
+  const query=$("search").value.toLowerCase().trim();
+  const type=$("type").value;
+  const ability=$("ability").value;
+  const move=$("move").value;
+
+  const filtered=pokemon.filter(p=>{
+    const name=(p.name+" "+(p.form||"")).toLowerCase();
+    const matchesName=name.includes(query);
+    const matchesType=!type||(p.types||[]).includes(type);
+    const matchesAbility=!ability||(p.abilities||[]).includes(ability);
+    const matchesMove=!move||(p.moves||[]).includes(move);
+    const matchesHabitat=!selectedHabitats.size||
+      [...selectedHabitats].some(h=>(p.habitats||[]).includes(h));
+
+    return matchesName&&matchesType&&matchesAbility&&
+      matchesMove&&matchesHabitat;
+  });
+
+  $("count").textContent=filtered.length+" Pokémon";
+
+  if(!filtered.length){
+    $("cards").innerHTML=`
+      <div class="empty">
+        <strong>No hay Pokémon que mostrar.</strong><br>
+        La base de datos está pendiente de incorporar la pool
+        verificada de Pokémon Champions.
+      </div>`;
+    return;
+  }
+
+  $("cards").innerHTML=filtered.map(p=>`
+    <article class="card">
+      <div class="card-top">
+        <img class="poke-img" src="${escapeHTML(p.image||"")}"
+          alt="${escapeHTML(p.name)}"
+          onerror="this.style.visibility='hidden'">
+        <div>
+          <div class="number">N.º ${escapeHTML(p.number)}</div>
+          <div class="poke-name">${escapeHTML(p.name)}</div>
+          <div class="form">${escapeHTML(p.form||"")}</div>
+        </div>
+      </div>
+      <div class="types">
+        ${(p.types||[]).map(t=>`<span class="type">${escapeHTML(t)}</span>`).join("")}
+      </div>
+      <div class="detail">
+        <strong>Habilidades:</strong>
+        ${escapeHTML((p.abilities||[]).join(", "))}
+      </div>
+      <div class="detail">
+        <strong>Movimientos:</strong>
+        ${escapeHTML((p.moves||[]).join(", "))}
+      </div>
+      <div class="detail"><strong>Hábitats:</strong></div>
+      <div class="habitat-tags">
+        ${(p.habitats||[]).map(h=>`<span class="habitat-tag">${escapeHTML(habitatNames[h-1])}</span>`).join("")}
+      </div>
+      <div class="detail">
+        <strong>Ecología:</strong><br>
+        ${escapeHTML(p.ecology||"Pendiente de justificar.")}
+      </div>
+    </article>
+  `).join("");
+}
+
+function resetFilters(){
+  $("search").value="";
+  $("type").value="";
+  $("ability").value="";
+  $("move").value="";
+  selectedHabitats.clear();
+  document.querySelectorAll(".habitat").forEach(b=>b.classList.remove("active"));
+  render();
+}
+
+$("search").addEventListener("input",render);
+["type","ability","move"].forEach(id=>{
+  $(id).addEventListener("change",render);
+});
+
+createHabitatFilters();
+updateOptions();
+render();
+</script>
+</body>
+</html>
