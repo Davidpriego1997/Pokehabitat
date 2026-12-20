@@ -292,6 +292,21 @@ onclick="showTab('habitat')">HÁBITAT</button>
 
 const pokemon = [];
 
+fetch("./pokemon.json")
+.then(response => {
+    if (!response.ok) throw new Error("No se pudo cargar la Pokédex");
+    return response.json();
+})
+.then(data => {
+    if (!Array.isArray(data)) throw new Error("Formato de datos incorrecto");
+    pokemon.push(...data);
+    options();
+    render();
+})
+.catch(error => {
+    console.error("Error cargando Pokémon:", error);
+});
+
 const habitatNames = [
 "Bosques y selvas",
 "Océanos y costas",
