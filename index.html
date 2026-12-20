@@ -195,14 +195,54 @@ padding:4px 7px;margin:2px;border-radius:4px;font-size:10px
 <div class="device">
 <section class="screen">
 
-<h1>Pokédex de hábitats</h1>
+<h1>Explora los hábitats</h1>
 <div class="intro">
-Explora la pool del torneo y descubre dónde encaja cada Pokémon.
+Descubre los Pokémon de la regulación M-D según su entorno natural.
 </div>
+
+<div class="habitat-grid">
+
+<button class="habitat-card forest" onclick="chooseHabitat(1)">
+<span class="habitat-icon">🌳</span>
+<strong>BOSQUES Y SELVAS</strong>
+<small>Explorar hábitat</small>
+</button>
+
+<button class="habitat-card ocean" onclick="chooseHabitat(2)">
+<span class="habitat-icon">🌊</span>
+<strong>OCÉANOS Y COSTAS</strong>
+<small>Explorar hábitat</small>
+</button>
+
+<button class="habitat-card desert" onclick="chooseHabitat(3)">
+<span class="habitat-icon">🏜️</span>
+<strong>DESIERTOS Y LLANURAS</strong>
+<small>Explorar hábitat</small>
+</button>
+
+<button class="habitat-card mountain" onclick="chooseHabitat(4)">
+<span class="habitat-icon">⛰️</span>
+<strong>MONTAÑAS Y ZONAS EXTREMAS</strong>
+<small>Explorar hábitat</small>
+</button>
+
+<button class="habitat-card wetlands" onclick="chooseHabitat(5)">
+<span class="habitat-icon">💧</span>
+<strong>HUMEDALES Y AGUAS INTERIORES</strong>
+<small>Explorar hábitat</small>
+</button>
+
+</div>
+
+<div id="habitatView" style="display:none">
+
+<button class="reset" onclick="backToHabitats()">← VOLVER A HÁBITATS</button>
+
+<h1 id="habitatTitle" style="margin-top:15px"></h1>
 
 <div class="toolbar">
 <input class="search" id="search"
-placeholder="Buscar por nombre o número…">
+placeholder="Buscar Pokémon…">
 
 <select id="type">
 <option value="">Todos los tipos</option>
@@ -217,20 +257,14 @@ placeholder="Buscar por nombre o número…">
 </select>
 </div>
 
-<div class="section-label">Selecciona un hábitat</div>
-<div class="habitats" id="habitats"></div>
-
 <div class="actions">
-<span class="count" id="count">0 Pokémon registrados</span>
+<span class="count" id="count">0 Pokémon</span>
 <button class="reset" onclick="resetFilters()">REINICIAR</button>
 </div>
 
-<div class="list-head">
-<h2>REGISTRO DE LA POOL</h2>
-<span>PULSA UN POKÉMON PARA VER SU FICHA</span>
-</div>
-
 <div class="dex-list" id="cards"></div>
+
+</div>
 
 </section>
 </div>
