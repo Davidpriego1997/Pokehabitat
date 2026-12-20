@@ -1,989 +1,362 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#b8d7a0">
-<title>PokéHábitat · Pokédex</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokehabitat</title>
 
 <style>
-:root{
---ink:#24352b;
---green:#4c8056;
---leaf:#b8d7a0;
---cream:#f4f0d7;
---paper:#fffbea;
---red:#bd5147;
-}
-
 *{box-sizing:border-box}
-
 body{
-margin:0;
-background:#d7dfc0;
-color:var(--ink);
-font-family:Verdana,Arial,sans-serif;
+  margin:0;
+  background:#e8e3c9;
+  color:#26352b;
+  font-family:Verdana,Arial,sans-serif;
 }
-
 header{
-background:linear-gradient(110deg,#3e754b 0 52%,#b94b43 52%);
-padding:18px 14px;
-color:white;
-border-bottom:5px solid #344d37;
+  background:#bd3030;
+  color:white;
+  text-align:center;
+  padding:18px 10px;
+  border-bottom:6px solid #792323;
 }
-
-.head{
-max-width:980px;
-margin:auto;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:12px;
+header h1{margin:0;font-size:30px;letter-spacing:2px}
+header p{margin:6px 0 0;font-size:12px}
+main{max-width:950px;margin:auto;padding:16px}
+.panel{
+  background:#f8f4df;
+  border:4px solid #355e43;
+  border-radius:12px;
+  padding:15px;
+  box-shadow:0 4px 0 #b8b18f;
 }
-
-.brand{
-font-weight:900;
-font-size:clamp(23px,5vw,34px);
-letter-spacing:-1.5px;
-text-shadow:2px 2px #294331;
+.habitats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
 }
-
-.brand small{
-display:block;
-font-size:10px;
-letter-spacing:2px;
-margin-top:4px;
+.habitat{
+  border:3px solid #355e43;
+  border-radius:10px;
+  padding:18px 8px;
+  min-height:125px;
+  color:#fff;
+  font-weight:bold;
+  font-size:15px;
+  cursor:pointer;
+  text-align:center;
+  text-shadow:1px 2px 2px #333;
 }
-
-.badge{
-background:#fff5d5;
-color:#394b37;
-border:2px solid #344d37;
-padding:8px 10px;
-font-size:10px;
-font-weight:bold;
-transform:rotate(2deg);
+.habitat span{display:block;font-size:35px;margin-bottom:8px}
+.h1{background:#397b48}
+.h2{background:#3187a0}
+.h3{background:#bd8738}
+.h4{background:#777d87}
+.h5{background:#527d68}
+button,.filter{
+  border:2px solid #355e43;
+  border-radius:7px;
+  padding:10px;
+  font-size:14px;
 }
-
-main{
-max-width:980px;
-margin:20px auto;
-padding:0 12px;
+button{background:#3d784c;color:white;font-weight:bold;cursor:pointer}
+.back{background:#bd3030;margin-bottom:12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.controls input,.controls select{
+  width:100%;min-width:0;padding:10px;border:2px solid #777;border-radius:6px;
+  background:white;font-size:14px;
 }
-
-.device{
-background:var(--cream);
-border:4px solid #536e50;
-border-radius:18px;
-padding:12px;
-box-shadow:0 7px 0 #91a27e,0 12px 24px #53634a55;
+.controls input:first-child{grid-column:1/-1}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+  gap:10px;
+  margin-top:15px;
 }
-
-.screen{
-background:var(--paper);
-border:3px solid #8da17c;
-border-radius:10px;
-padding:14px;
+.pokemon-card{
+  background:white;
+  border:2px solid #527b5a;
+  border-radius:9px;
+  text-align:center;
+  padding:8px 5px;
+  cursor:pointer;
 }
-
-h1{
-font-size:18px;
-margin:0 0 5px;
-color:#365b3d;
-}
-
-.intro{
-font-size:11px;
-color:#64735e;
-margin-bottom:14px;
-line-height:1.6;
-}
-
-/* PANTALLA DE HÁBITATS */
-
-.habitat-grid{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:10px;
-margin:18px 0;
-}
-
-.habitat-card{
-min-height:145px;
-border:3px solid #536e50;
-border-radius:10px;
-padding:14px 8px;
-color:white;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:8px;
-box-shadow:0 4px 0 #344d37;
-cursor:pointer;
-font-family:Verdana,Arial,sans-serif;
-}
-
-.habitat-card:active{
-transform:translateY(3px);
-box-shadow:0 1px 0 #344d37;
-}
-
-.habitat-icon{
-font-size:38px;
-}
-
-.habitat-card strong{
-font-size:11px;
-text-align:center;
-line-height:1.5;
-}
-
-.habitat-card small{
-font-size:9px;
-}
-
-.forest{background:#477b50}
-.ocean{background:#397d9b}
-.desert{background:#b18a49}
-.mountain{background:#707d91}
-.wetlands{
-background:#508b87;
-grid-column:1/-1;
-min-height:120px;
-}
-
-/* LISTADO Y FILTROS */
-
-.toolbar{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:9px;
-}
-
-.search{grid-column:1/-1}
-
-input,select{
-width:100%;
-border:2px solid #82977a;
-border-radius:6px;
-background:#fffef3;
-padding:11px;
-color:#263b2b;
-font:12px Verdana;
-}
-
-.actions{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:8px;
-margin-top:12px;
-}
-
-.count{
-font-size:11px;
-font-weight:bold;
-color:#526b52;
-}
-
-button{cursor:pointer}
-
-.reset{
-background:#b94b43;
-color:white;
-border:2px solid #833b35;
-border-radius:5px;
-padding:8px 11px;
-font-size:10px;
-font-weight:bold;
-}
-
-.back{
-background:#477b50;
-color:white;
-border:2px solid #31573a;
-border-radius:5px;
-padding:9px 12px;
-font-size:10px;
-font-weight:bold;
-margin-bottom:15px;
-}
-
-.list-head{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin:18px 0 8px;
-gap:8px;
-}
-
-.list-head h2{
-font-size:14px;
-margin:0;
-color:#365b3d;
-}
-
-.list-head span{
-font-size:10px;
-color:#66745e;
-}
-
-.dex-list{
-display:grid;
-gap:6px;
-}
-
-.poke-row{
-display:flex;
-align-items:center;
-gap:10px;
-text-align:left;
-width:100%;
-padding:7px 10px;
-background:#f0f1df;
-border:2px solid #a6b397;
-border-radius:6px;
-color:var(--ink);
-}
-
-.poke-row:active{background:#dce9d2}
-
-.sprite{
-width:54px;
-height:54px;
-object-fit:contain;
-image-rendering:pixelated;
-background:#e2ead8;
-border:1px solid #bdc9b2;
-border-radius:5px;
-flex-shrink:0;
-}
-
-.poke-meta{
-flex:1;
-min-width:0;
-}
-
-.poke-num{
-font-size:9px;
-color:#71806a;
-}
-
-.poke-name{
-font-size:13px;
-font-weight:bold;
-margin:3px 0;
-}
-
-.types{
-display:flex;
-gap:4px;
-flex-wrap:wrap;
-}
-
-.type{
-font-size:9px;
-padding:3px 6px;
-border-radius:3px;
-background:#d6e0cf;
-border:1px solid #a9b99f;
-}
-
-.arrow{
-font-size:20px;
-color:#758b6b;
-}
-
-.empty{
-text-align:center;
-background:#f0f1df;
-border:2px dashed #a6b397;
-padding:25px 12px;
-font-size:11px;
-line-height:1.6;
-color:#62735c;
-border-radius:6px;
-}
-
-/* FICHA POKÉMON */
-
+.pokemon-card img{width:100%;max-width:105px;height:100px;object-fit:contain}
+.pokemon-card strong{display:block;font-size:14px}
+.pokemon-card small{color:#666}
+#count{font-weight:bold;margin:12px 0}
+#status{font-size:12px;color:#555;margin:8px 0;overflow-wrap:anywhere}
+.hidden{display:none!important}
 .modal{
-display:none;
-position:fixed;
-inset:0;
-background:#17251dcc;
-z-index:5;
-padding:12px;
-overflow:auto;
+  position:fixed;inset:0;background:#000b;display:flex;
+  align-items:center;justify-content:center;padding:15px;z-index:5;
 }
-
-.modal.open{
-display:flex;
-align-items:center;
-justify-content:center;
+.modal-content{
+  width:100%;max-width:500px;max-height:90vh;overflow:auto;
+  background:#f8f4df;border:4px solid #355e43;border-radius:12px;padding:15px;
 }
-
-.dialog{
-width:min(560px,100%);
-background:var(--cream);
-border:4px solid #526f4c;
-border-radius:12px;
-box-shadow:0 8px 0 #283e2c;
-padding:10px;
-max-height:94vh;
-overflow:auto;
-}
-
-.dialog-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-background:#477b50;
-color:white;
-padding:9px 11px;
-border:2px solid #31573a;
-border-radius:5px;
-}
-
-.dialog-top strong{font-size:13px}
-
-.close{
-background:#bd5147;
-color:white;
-border:2px solid #843d37;
-border-radius:4px;
-font-weight:bold;
-padding:5px 9px;
-}
-
-.profile{
-display:flex;
-gap:12px;
-align-items:center;
-padding:12px;
-background:#fffbea;
-border:2px solid #a4b596;
-margin-top:9px;
-}
-
-.big-sprite{
-width:105px;
-height:105px;
-object-fit:contain;
-image-rendering:pixelated;
-}
-
-.profile h2{
-font-size:20px;
-margin:3px 0;
-}
-
-.profile p{
-font-size:10px;
-color:#68775f;
-margin:5px 0;
-}
-
-.tabs{
-display:flex;
-gap:5px;
-margin:10px 0;
-}
-
-.tab{
-flex:1;
-padding:9px 4px;
-background:#dfe7d4;
-border:2px solid #98a98b;
-border-radius:4px;
-font-size:10px;
-font-weight:bold;
-color:#3e573d;
-}
-
-.tab.active{
-background:#477b50;
-color:white;
-border-color:#31573a;
-}
-
-.tab-panel{
-background:#fffbea;
-border:2px solid #a4b596;
-padding:12px;
-min-height:130px;
-font-size:11px;
-line-height:1.65;
-}
-
-.tab-panel h3{
-font-size:12px;
-margin:0 0 7px;
-color:#477b50;
-}
-
-.data-line{
-padding:5px 0;
-border-bottom:1px solid #e0e5d7;
-}
-
-.data-line b{color:#476b49}
-
-.pill{
-display:inline-block;
-background:#e3eadb;
-border:1px solid #a7b99c;
-padding:4px 7px;
-margin:2px;
-border-radius:4px;
-font-size:10px;
-}
-
-footer{
-text-align:center;
-padding:20px 10px;
-font-size:10px;
-color:#596c53;
-}
-
-@media(min-width:650px){
-.toolbar{grid-template-columns:repeat(3,1fr)}
-.search{grid-column:span 3}
-.dex-list{grid-template-columns:1fr 1fr}
-.screen{padding:20px}
-.device{padding:17px}
-.habitat-grid{grid-template-columns:repeat(3,1fr)}
-.wetlands{grid-column:auto}
+.modal-content img{width:150px;height:150px;object-fit:contain;display:block;margin:auto}
+.modal-content h2{text-align:center}
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+.tabs button{flex:1;min-width:75px}
+.tab-content{background:white;border:2px solid #aaa;border-radius:7px;padding:12px;min-height:90px;white-space:pre-wrap}
+@media(max-width:450px){
+  header h1{font-size:25px}
+  main{padding:10px}
+  .controls{grid-template-columns:1fr}
+  .controls input:first-child{grid-column:auto}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-<div class="head">
-<div class="brand">
-POKÉHÁBITAT
-<small>POKÉDEX · EDICIÓN OFFMETA</small>
-</div>
-<div class="badge">
-CHAMPIONS<br>FIELD GUIDE
-</div>
-</div>
+  <h1>POKEHABITAT</h1>
+  <p>Explora los hábitats Pokémon</p>
 </header>
 
 <main>
-<div class="device">
-<section class="screen">
+  <section id="homeView" class="panel">
+    <h2>Selecciona un hábitat</h2>
+    <div class="habitats">
+      <button class="habitat h1" onclick="chooseHabitat(1)">
+        <span>🌳</span>Bosques y selvas
+      </button>
+      <button class="habitat h2" onclick="chooseHabitat(2)">
+        <span>🌊</span>Océanos y costas
+      </button>
+      <button class="habitat h3" onclick="chooseHabitat(3)">
+        <span>🏜️</span>Desiertos y grandes llanuras
+      </button>
+      <button class="habitat h4" onclick="chooseHabitat(4)">
+        <span>⛰️</span>Montañas y zonas extremas
+      </button>
+      <button class="habitat h5" onclick="chooseHabitat(5)">
+        <span>💧</span>Humedales y aguas interiores
+      </button>
+    </div>
+    <p id="status">Conectando con la Pokédex...</p>
+  </section>
 
-<!-- PANTALLA PRINCIPAL -->
-
-<div id="homeView">
-
-<h1>Explora los hábitats</h1>
-
-<div class="intro">
-Descubre los Pokémon disponibles en la regulación M-D según su entorno natural.
-Selecciona un hábitat para explorar su colección.
-</div>
-
-<div class="habitat-grid">
-
-<button class="habitat-card forest" onclick="chooseHabitat(1)">
-<span class="habitat-icon">🌳</span>
-<strong>BOSQUES Y SELVAS</strong>
-<small>Explorar hábitat</small>
-</button>
-
-<button class="habitat-card ocean" onclick="chooseHabitat(2)">
-<span class="habitat-icon">🌊</span>
-<strong>OCÉANOS Y COSTAS</strong>
-<small>Explorar hábitat</small>
-</button>
-
-<button class="habitat-card desert" onclick="chooseHabitat(3)">
-<span class="habitat-icon">🏜️</span>
-<strong>DESIERTOS Y GRANDES LLANURAS</strong>
-<small>Explorar hábitat</small>
-</button>
-
-<button class="habitat-card mountain" onclick="chooseHabitat(4)">
-<span class="habitat-icon">⛰️</span>
-<strong>MONTAÑAS Y ZONAS EXTREMAS</strong>
-<small>Explorar hábitat</small>
-</button>
-
-<button class="habitat-card wetlands" onclick="chooseHabitat(5)">
-<span class="habitat-icon">💧</span>
-<strong>HUMEDALES Y AGUAS INTERIORES</strong>
-<small>Explorar hábitat</small>
-</button>
-
-</div>
-
-<div class="intro">
-También podrás consultar la Pokédex completa y filtrar por tipos, habilidades y movimientos.
-</div>
-
-</div>
-
-<!-- PANTALLA DEL HÁBITAT -->
-
-<div id="habitatView" style="display:none">
-
-<button class="back" onclick="backToHabitats()">
-← VOLVER A HÁBITATS
-</button>
-
-<h1 id="habitatTitle">Hábitat</h1>
-
-<div class="intro">
-Pokémon registrados en este entorno. Pulsa sobre cualquiera para consultar su ficha.
-</div>
-
-<div class="toolbar">
-
-<input class="search" id="search"
-placeholder="Buscar por nombre o número…">
-
-<select id="type">
-<option value="">Todos los tipos</option>
-</select>
-
-<select id="ability">
-<option value="">Todas las habilidades</option>
-</select>
-
-<select id="move">
-<option value="">Todos los movimientos</option>
-</select>
-
-</div>
-
-<div class="actions">
-<span class="count" id="count">0 Pokémon</span>
-<button class="reset" onclick="resetFilters()">REINICIAR</button>
-</div>
-
-<div class="list-head">
-<h2>REGISTRO DE LA POOL</h2>
-<span>CONSULTA SUS FICHAS</span>
-</div>
-
-<div class="dex-list" id="cards"></div>
-
-</div>
-
-</section>
-</div>
+  <section id="habitatView" class="panel hidden">
+    <button class="back" onclick="goHome()">← Volver a hábitats</button>
+    <h2 id="habitatTitle"></h2>
+    <div class="controls">
+      <input id="search" placeholder="Buscar Pokémon..." oninput="render()">
+      <select id="typeFilter" onchange="render()">
+        <option value="">Todos los tipos</option>
+      </select>
+      <select id="abilityFilter" onchange="render()">
+        <option value="">Todas las habilidades</option>
+      </select>
+      <select id="moveFilter" onchange="render()">
+        <option value="">Todos los movimientos</option>
+      </select>
+    </div>
+    <div id="count">Cargando Pokémon...</div>
+    <div id="cards" class="cards"></div>
+  </section>
 </main>
 
-<footer>
-POKÉHÁBITAT · Inspiración visual: Pokémon Verde Hoja / Rojo Fuego
-<br>
-Proyecto independiente de torneo. Pokémon es propiedad de sus respectivos titulares.
-</footer>
-
-<!-- VENTANA DE FICHA -->
-
-<div class="modal" id="modal"
-onclick="if(event.target===this)closeDex()">
-
-<div class="dialog">
-
-<div class="dialog-top">
-<strong>FICHA DE POKÉMON</strong>
-<button class="close" onclick="closeDex()">CERRAR ✕</button>
-</div>
-
-<div class="profile" id="profile"></div>
-
-<div class="tabs">
-
-<button class="tab active" data-tab="data"
-onclick="showTab('data')">DATOS</button>
-
-<button class="tab" data-tab="abilities"
-onclick="showTab('abilities')">HABILIDADES</button>
-
-<button class="tab" data-tab="moves"
-onclick="showTab('moves')">MOVIMIENTOS</button>
-
-<button class="tab" data-tab="habitat"
-onclick="showTab('habitat')">HÁBITAT</button>
-
-</div>
-
-<div class="tab-panel" id="tabPanel"></div>
-
-</div>
+<div id="pokemonModal" class="modal hidden" onclick="closeModal(event)">
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <button class="back" onclick="hideModal()">Cerrar ✕</button>
+    <img id="modalImage" src="" alt="">
+    <h2 id="modalName"></h2>
+    <div class="tabs">
+      <button onclick="showTab('datos')">Datos</button>
+      <button onclick="showTab('habilidades')">Habilidades</button>
+      <button onclick="showTab('movimientos')">Movimientos</button>
+      <button onclick="showTab('habitat')">Hábitat</button>
+    </div>
+    <div id="tabContent" class="tab-content"></div>
+  </div>
 </div>
 
 <script>
+const habitatNames={
+  1:"Bosques y selvas",
+  2:"Océanos y costas",
+  3:"Desiertos y grandes llanuras",
+  4:"Montañas y zonas extremas",
+  5:"Humedales y aguas interiores"
+};
 
-// BASE DE DATOS
-// Los datos se cargan desde pokemon.json.
-//
-// Estructura de cada Pokémon:
-//
-// {
-//   number: 1,
-//   name: "Bulbasaur",
-//   form: "",
-//   image: "URL de imagen",
-//   types: ["Planta", "Veneno"],
-//   abilities: ["Espesura"],
-//   moves: ["Placaje", "Látigo Cepa"],
-//   habitats: [1,5],
-//   ecology: "Descripción ecológica",
-//   abilityDetails: {},
-//   moveDetails: {}
-// }
+let pokemon=[];
+let activeHabitat=1;
+let selectedPokemon=null;
 
-const pokemon = [];
+async function loadPokemon(){
+  const status=document.getElementById("status");
+  status.textContent="Cargando archivo pokemon.json...";
 
-const habitatNames = [
-"Bosques y selvas",
-"Océanos y costas",
-"Desiertos y grandes llanuras",
-"Montañas y zonas extremas",
-"Humedales y aguas interiores"
-];
+  try{
+    const response=await fetch("/Pokehabitat/pokemon.json?v="+Date.now());
 
-let activeHabitat = null;
-let currentPokemon = null;
+    if(!response.ok){
+      throw new Error("Error HTTP "+response.status);
+    }
 
-const $ = id => document.getElementById(id);
+    const data=await response.json();
 
-function esc(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#39;"
-})[c]);
+    if(!Array.isArray(data)){
+      throw new Error("El archivo JSON no contiene una lista válida.");
+    }
+
+    pokemon=data;
+    status.textContent="Pokédex cargada correctamente: "+pokemon.length+" Pokémon.";
+    options();
+    render();
+
+  }catch(error){
+    status.textContent="ERROR AL CARGAR LA POKÉDEX: "+error.message;
+    document.getElementById("count").textContent="No se han podido cargar los Pokémon.";
+    console.error(error);
+  }
 }
-
-// CARGAR DATOS
-
-fetch("./pokemon.json")
-.then(response=>{
-if(!response.ok){
-throw new Error("No se pudo cargar pokemon.json");
-}
-return response.json();
-})
-.then(data=>{
-if(!Array.isArray(data)){
-throw new Error("Formato de datos incorrecto");
-}
-
-pokemon.push(...data);
-options();
-render();
-})
-.catch(error=>{
-console.error("Error cargando Pokémon:",error);
-});
-
-// ENTRAR EN UN HÁBITAT
 
 function chooseHabitat(id){
-
-activeHabitat = id;
-
-$("homeView").style.display = "none";
-$("habitatView").style.display = "block";
-
-$("habitatTitle").textContent = habitatNames[id-1];
-
-$("search").value = "";
-$("type").value = "";
-$("ability").value = "";
-$("move").value = "";
-
-options();
-render();
-
-window.scrollTo(0,0);
+  activeHabitat=id;
+  document.getElementById("homeView").classList.add("hidden");
+  document.getElementById("habitatView").classList.remove("hidden");
+  document.getElementById("habitatTitle").textContent=habitatNames[id];
+  document.getElementById("search").value="";
+  document.getElementById("typeFilter").value="";
+  document.getElementById("abilityFilter").value="";
+  document.getElementById("moveFilter").value="";
+  options();
+  render();
 }
 
-// VOLVER A LA PANTALLA PRINCIPAL
-
-function backToHabitats(){
-
-activeHabitat = null;
-
-$("habitatView").style.display = "none";
-$("homeView").style.display = "block";
-
-$("search").value = "";
-$("type").value = "";
-$("ability").value = "";
-$("move").value = "";
-
-render();
-
-window.scrollTo(0,0);
-}
-
-// CONSTRUIR FILTROS
-
-function fill(id,values,label){
-
-let old=$(id).value;
-
-let vals=[...new Set(values)].sort();
-
-$(id).innerHTML=
-'<option value="">'+label+'</option>'+
-vals.map(v=>
-'<option value="'+esc(v)+'">'+esc(v)+'</option>'
-).join("");
-
-if(vals.includes(old)){
-$(id).value=old;
-}
+function goHome(){
+  document.getElementById("habitatView").classList.add("hidden");
+  document.getElementById("homeView").classList.remove("hidden");
 }
 
 function options(){
-
-fill(
-"type",
-pokemon.flatMap(p=>p.types||[]),
-"Todos los tipos"
-);
-
-fill(
-"ability",
-pokemon.flatMap(p=>p.abilities||[]),
-"Todas las habilidades"
-);
-
-fill(
-"move",
-pokemon.flatMap(p=>p.moves||[]),
-"Todos los movimientos"
-);
-
+  const habitatPokemon=pokemon.filter(p=>(p.habitats||[]).includes(activeHabitat));
+  fillSelect("typeFilter",habitatPokemon.flatMap(p=>p.types||[]),"Todos los tipos");
+  fillSelect("abilityFilter",habitatPokemon.flatMap(p=>p.abilities||[]),"Todas las habilidades");
+  fillSelect("moveFilter",habitatPokemon.flatMap(p=>p.moves||[]),"Todos los movimientos");
 }
 
-// MOSTRAR POKÉMON
+function fillSelect(id,values,defaultText){
+  const select=document.getElementById(id);
+  const previous=select.value;
+  const unique=[...new Set(values)].sort((a,b)=>a.localeCompare(b,"es"));
+  select.innerHTML="";
+  const first=document.createElement("option");
+  first.value="";
+  first.textContent=defaultText;
+  select.appendChild(first);
+
+  unique.forEach(value=>{
+    const option=document.createElement("option");
+    option.value=value;
+    option.textContent=value;
+    select.appendChild(option);
+  });
+
+  select.value=unique.includes(previous)?previous:"";
+}
 
 function render(){
+  const cards=document.getElementById("cards");
+  const count=document.getElementById("count");
 
-if(activeHabitat===null)return;
+  if(!pokemon.length){
+    count.textContent="La Pokédex todavía no contiene Pokémon.";
+    cards.innerHTML="";
+    return;
+  }
 
-let q=$("search").value.toLowerCase().trim();
-let t=$("type").value;
-let a=$("ability").value;
-let m=$("move").value;
+  const search=document.getElementById("search").value.toLowerCase().trim();
+  const type=document.getElementById("typeFilter").value;
+  const ability=document.getElementById("abilityFilter").value;
+  const move=document.getElementById("moveFilter").value;
 
-let list=pokemon.filter(p=>
+  const filtered=pokemon.filter(p=>{
+    const inHabitat=(p.habitats||[]).includes(activeHabitat);
+    const matchesName=(p.name||"").toLowerCase().includes(search);
+    const matchesType=!type||(p.types||[]).includes(type);
+    const matchesAbility=!ability||(p.abilities||[]).includes(ability);
+    const matchesMove=!move||(p.moves||[]).includes(move);
+    return inHabitat&&matchesName&&matchesType&&matchesAbility&&matchesMove;
+  });
 
-(p.name+" "+(p.form||"")+" "+p.number)
-.toLowerCase().includes(q)
+  count.textContent=filtered.length+" Pokémon disponibles";
+  cards.innerHTML="";
 
-&& (!t||(p.types||[]).includes(t))
+  filtered.forEach(p=>{
+    const card=document.createElement("div");
+    card.className="pokemon-card";
 
-&& (!a||(p.abilities||[]).includes(a))
+    const img=document.createElement("img");
+    img.src=p.image||"";
+    img.alt=p.name||"Pokémon";
+    img.onerror=()=>{img.style.display="none"};
 
-&& (!m||(p.moves||[]).includes(m))
+    const name=document.createElement("strong");
+    name.textContent=p.name||"Sin nombre";
 
-&& (p.habitats||[]).includes(activeHabitat)
+    const number=document.createElement("small");
+    number.textContent="#"+String(p.number||"").padStart(3,"0");
 
-);
+    const types=document.createElement("small");
+    types.textContent=(p.types||[]).join(" / ");
 
-$("count").textContent=list.length+" Pokémon registrados";
-
-$("cards").innerHTML=list.length
-
-?list.map(p=>
-
-'<button class="poke-row" onclick="openDex('+
-pokemon.indexOf(p)+')">'+
-
-'<img class="sprite" src="'+esc(p.image||"")+
-'" alt="" onerror="this.style.opacity=0">'+
-
-'<span class="poke-meta">'+
-
-'<span class="poke-num">N.º '+esc(p.number)+'</span>'+
-
-'<span class="poke-name">'+
-esc(p.name)+
-(p.form?" · "+esc(p.form):"")+
-'</span>'+
-
-'<span class="types">'+
-(p.types||[]).map(x=>
-'<span class="type">'+esc(x)+'</span>'
-).join("")+
-'</span>'+
-
-'</span>'+
-
-'<span class="arrow">›</span>'+
-
-'</button>'
-
-).join("")
-
-:'<div class="empty">No hay Pokémon que coincidan con esta búsqueda.<br>Prueba a cambiar los filtros.</div>';
-
+    card.append(img,name,number,types);
+    card.onclick=()=>openPokemon(p);
+    cards.appendChild(card);
+  });
 }
 
-// ABRIR FICHA
-
-function openDex(index){
-
-currentPokemon=pokemon[index];
-
-$("profile").innerHTML=
-
-'<img class="big-sprite" src="'+
-esc(currentPokemon.image||"")+
-'" alt="" onerror="this.style.opacity=0">'+
-
-'<div>'+
-
-'<div class="poke-num">N.º '+
-esc(currentPokemon.number)+
-'</div>'+
-
-'<h2>'+esc(currentPokemon.name)+'</h2>'+
-
-'<p>'+esc(currentPokemon.form||"Forma estándar")+'</p>'+
-
-'<div class="types">'+
-(currentPokemon.types||[]).map(t=>
-'<span class="type">'+esc(t)+'</span>'
-).join("")+
-'</div>'+
-
-'</div>';
-
-$("modal").classList.add("open");
-
-showTab("data");
-
+function openPokemon(p){
+  selectedPokemon=p;
+  document.getElementById("modalImage").src=p.image||"";
+  document.getElementById("modalName").textContent=p.name||"Pokémon";
+  document.getElementById("pokemonModal").classList.remove("hidden");
+  showTab("datos");
 }
 
-// CAMBIAR PESTAÑAS
+function hideModal(){
+  document.getElementById("pokemonModal").classList.add("hidden");
+}
+
+function closeModal(event){
+  if(event.target.id==="pokemonModal")hideModal();
+}
 
 function showTab(tab){
+  if(!selectedPokemon)return;
+  const p=selectedPokemon;
+  const content=document.getElementById("tabContent");
 
-if(!currentPokemon)return;
+  if(tab==="datos"){
+    content.textContent=
+      "Número: "+(p.number||"—")+
+      "\nNombre: "+(p.name||"—")+
+      "\nForma: "+(p.form||"Normal")+
+      "\nTipos: "+(p.types||[]).join(", ");
+  }
 
-document.querySelectorAll(".tab").forEach(b=>
-b.classList.toggle("active",b.dataset.tab===tab)
-);
+  if(tab==="habilidades"){
+    content.textContent=(p.abilities||[]).join("\n")||"Sin datos de habilidades.";
+  }
 
-let p=currentPokemon;
-let html="";
+  if(tab==="movimientos"){
+    content.textContent=(p.moves||[]).join("\n")||"Sin datos de movimientos.";
+  }
 
-if(tab==="data"){
-
-html=
-'<h3>INFORMACIÓN GENERAL</h3>'+
-
-'<div class="data-line"><b>Número:</b> '+
-esc(p.number)+'</div>'+
-
-'<div class="data-line"><b>Forma:</b> '+
-esc(p.form||"Forma estándar")+'</div>'+
-
-'<div class="data-line"><b>Tipos:</b> '+
-esc((p.types||[]).join(" / ")||"Pendiente")+
-'</div>';
-
+  if(tab==="habitat"){
+    const names=(p.habitats||[]).map(id=>habitatNames[id]||"");
+    content.textContent=
+      names.join("\n")+
+      "\n\n"+(p.ecology||"Sin descripción ecológica disponible.");
+  }
 }
 
-if(tab==="abilities"){
-
-html=
-'<h3>HABILIDADES</h3>'+
-
-((p.abilities||[]).map(x=>
-
-'<div class="data-line"><b>'+esc(x)+'</b><br>'+
-
-esc((p.abilityDetails||{})[x]||
-"Descripción pendiente de verificar.")+
-
-'</div>'
-
-).join("")||"Datos pendientes.");
-
-}
-
-if(tab==="moves"){
-
-html=
-'<h3>MOVIMIENTOS DISPONIBLES</h3>'+
-
-((p.moves||[]).map(x=>
-'<span class="pill">'+esc(x)+'</span>'
-).join("")||"Datos pendientes.");
-
-}
-
-if(tab==="habitat"){
-
-html=
-'<h3>HÁBITAT Y ECOLOGÍA</h3>'+
-
-(p.habitats||[]).map(h=>
-'<span class="pill">'+
-esc(habitatNames[h-1]||"Hábitat")+
-'</span>'
-).join("")+
-
-'<div class="data-line">'+
-esc(p.ecology||"Justificación ecológica pendiente.")+
-'</div>';
-
-}
-
-$("tabPanel").innerHTML=html;
-
-}
-
-// CERRAR FICHA
-
-function closeDex(){
-$("modal").classList.remove("open");
-}
-
-// REINICIAR FILTROS
-
-function resetFilters(){
-
-$("search").value="";
-$("type").value="";
-$("ability").value="";
-$("move").value="";
-
-render();
-
-}
-
-// EVENTOS DE BÚSQUEDA
-
-$("search").addEventListener("input",render);
-
-["type","ability","move"].forEach(id=>
-$(id).addEventListener("change",render)
-);
-
-document.addEventListener("keydown",e=>{
-if(e.key==="Escape")closeDex();
-});
-
+loadPokemon();
 </script>
-
 </body>
 </html>
