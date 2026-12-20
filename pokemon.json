@@ -1,1 +1,17 @@
-[]
+
+[
+  {
+    "number": 1,
+    "name": "Gardevoir",
+    "form": "",
+    "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/282.png",
+    "types": ["Psíquico", "Hada"],
+    "abilities": ["Sincronía", "Rastro", "Telepatía"],
+    "moves": [],
+    "habitats": [1],
+    "ecology": "Habita en bosques y zonas verdes, donde protege su entorno y a sus compañeros.",
+    "abilityDetails": {},
+    "moveDetails": {}
+  }
+]
+
